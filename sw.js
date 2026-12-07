@@ -1,4 +1,4 @@
-const C='tayo-v92',X='tayo-ext';
+const C='tayo-v93',X='tayo-ext';
 const A=['./','./index.html','./manifest.json','./gal.js','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./banner.jpg'];
 const IM=['./gal-g1.jpg', './gal-g2.jpg', './gal-g3.jpg', './gal-g4.jpg', './gal-g5.jpg', './gal-g6.jpg', './gal-g7.jpg', './gal-g8.jpg', './gal-g9.jpg', './gal-g10.jpg', './gal-g11.jpg', './gal-g12.jpg', './gal-g13.jpg', './gal-g14.jpg', './gal-g15.jpg', './gal-g16.jpg', './gal-t1.jpg', './gal-t2.jpg', './gal-t3.jpg', './gal-t4.jpg', './gal-t5.jpg', './gal-t6.jpg', './gal-t7.jpg', './gal-t8.jpg', './gal-t9.jpg', './gal-t10.jpg', './gal-t11.jpg', './gal-t12.jpg', './gal-t13.jpg', './gal-t14.jpg', './gal-t15.jpg', './gal-t16.jpg', './gal-p1.jpg', './gal-p2.jpg', './gal-p3.jpg', './gal-p4.jpg'];
 const EXT=['https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap','https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];

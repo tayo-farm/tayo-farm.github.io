@@ -441,7 +441,7 @@ window.addEventListener('online',()=>syncNow(true));
 if(syCode())setTimeout(()=>syncNow(true),800);
 
 render();
-</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v92 · اضغط للتحديث</div><script>(function(){var V=92;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
+</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v93 · اضغط للتحديث</div><script>(function(){var V=93;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
 document.getElementById('ver').addEventListener('click',purge);
 try{fetch('sw.js?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/tayo-v(\d+)/.exec(t);if(m&&+m[1]!==V&&!sessionStorage.getItem('rf'+m[1])){sessionStorage.setItem('rf'+m[1],'1');purge()}}).catch(function(){})}catch(e){}})();</script><script>
 function appMenu(){dlg('<h2>التطبيقات</h2><div class="apps">'+TABS.map(t=>`<button onclick="dlg0();go('${t[0]}')"><i>${t[2]}</i>${t[1]}</button>`).join('')+'</div>')}
@@ -1163,5 +1163,49 @@ function wkYardsCard(){
 wkOpsCard=function(){return ''};
 var _wkRep92=wkRep;
 wkRep=function(){return wkCardV2()+wkYardsCard()+_wkRep92()};
+</script>
+
+<script>
+/* v93: عبد السلام (حساب الشجرة) خارج أي حساب — يفضل مسجل كملاحظة بس */
+(function(){
+ if(S.wkAbdel)return;
+ (S.wks||[]).forEach(function(w){(w.tmp||[]).forEach(function(r){if(String(r[1]||'').indexOf('عبد السلام')>=0)r.x=1})});
+ S.wkAbdel=1;save();
+})();
+wkLabor=function(){
+ var w=wkNow();if(!w)return '<div class="card s">مفيش شيت محمّل.</div>';
+ var tn=w.tmp.reduce(function(a,r){return a+(r.x?0:num(r[2]))},0),pn=w.prm.reduce(function(a,r){return a+num(r[1])},0),tr=w.tmp.reduce(function(a,r){return a+(r.x?0:num(r[5]))},0);
+ var h='<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><b>'+tn+'</b>مؤقتة</div><div class="kpi"><b>'+pn+'</b>دائمة</div><div class="kpi"><b>'+tr+'</b>تروسيكل</div></div>';
+ h+='<div class="note">'+esc(w.label)+' · مجموع (عامل × يوم) من الشيت · عبد السلام (حساب الشجرة) مش داخل في المجموع</div>';
+ h+='<h2>عمالة مؤقتة (مقاولين)</h2>';
+ wkDays(w,w.tmp).forEach(function(d){
+  var rows=w.tmp.filter(function(r){return r[0]==d}),tot=rows.reduce(function(a,r){return a+(r.x?0:num(r[2]))},0);
+  h+='<div class="card"><div class="row" style="border:0"><div class="t"><b>'+esc(d)+'</b></div><span class="tag">'+(tot?tot+' عامل':'—')+'</span></div>';
+  rows.forEach(function(r){
+   var s=[];if(r[3])s.push(r[3]);if(r[4])s.push(r[4]);if(num(r[5]))s.push(r[5]+' تروسيكل');
+   h+='<div class="row"><div class="dot" style="color:'+(r.x?'#b0b0b0':'#2f6b3a')+'">●</div><div class="t">'+esc(r[1])+(r.x?' <span class="tag" style="background:#eee;color:#777">خارج الحساب</span>':(num(r[2])?' · '+num(r[2])+' عامل':''))+(s.length?'<div class="s">'+esc(s.join(' · '))+'</div>':'')+(r[6]?'<div class="s" style="color:#a8741a">'+esc(r[6])+'</div>':'')+'</div></div>';
+  });
+  h+='</div>';
+ });
+ h+='<h2>عمالة دائمة</h2>';
+ wkDays(w,w.prm).forEach(function(d){
+  var rows=w.prm.filter(function(r){return r[0]==d}),rows2=w.prm2.filter(function(r){return r[0]==d});
+  h+='<div class="card"><div class="row" style="border:0"><div class="t"><b>'+esc(d)+'</b></div></div>';
+  rows.forEach(function(r){
+   h+='<div class="row"><div class="dot">●</div><div class="t">'+num(r[1])+' عامل'+(r[2]?' · '+esc(r[2]):'')+'<div class="s">'+esc(r[3])+'</div></div></div>';
+  });
+  rows2.forEach(function(r){
+   h+='<div class="row"><div class="dot" style="color:#7a8570">○</div><div class="t"><span class="s">'+(r[1]?esc(r[1])+' · ':'')+esc(r[2])+'</span></div></div>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="note">الدائمة: الصفوف اللي فيها عدد عمال من جدول العمالة الدائمة، والصفوف الرمادية من الجدول التاني في الشيت (من غير عدد). صفوف عبد السلام مسجلة كملاحظة بس (حساب الشجرة *7ج / الفدان 4900ج) ومش محسوبة في أي مجموع ولا في الحسابات.</div>';
+ return h;
+};
+var _wkCardV2=wkCardV2;
+wkCardV2=function(){
+ var h=_wkCardV2();if(!h)return h;
+ return h.replace('مش محسوب عليها حاجة.</div>','مش محسوب عليها حاجة. عبد السلام (حساب الشجرة) مش داخل في الحساب.</div>');
+};
 </script>
 <script>try{render()}catch(e){}</script></body></html>
