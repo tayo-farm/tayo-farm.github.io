@@ -285,7 +285,7 @@ R.crops=()=>{
   h+=`<div class="grid" style="grid-template-columns:repeat(2,1fr)"><div class="kpi"><b>${fmt(svcN)}</b>نخلة اتخدمت</div><div class="kpi"><b>${fmt(svc.length)}</b>عملية خدمة</div></div>`;
   h+=(typeof palmInvCard=='function'?palmInvCard():'');
   h+=`<div class="two"><button class="btn" onclick="addLog('خدمة','نخيل - منتج')">＋ تسجيل خدمة نخيل</button><button class="btn s" onclick="addLog()">＋ عملية تانية</button></div>`;
-  h+=`<div class="card" style="margin-top:10px"><b>عمليات النخيل المسجلة</b>${pl.slice().reverse().map(l=>`<div class="row"><div class="dot" style="color:#d32f2f">●</div><div class="t">${esc(l.op)}${l.plot?' · '+esc(l.plot):''}<div class="s">${l.date}${l.count?' · العدد '+fmt(l.count)+' نخلة':''}${l.contractor?' · مقاول: '+esc(l.contractor):''}${l.workers?' · '+fmt(l.workers)+' عامل × '+fmtM(num(l.wage)):''}${l.cost?' · '+fmtM(num(l.cost))+' ج':''}${l.who?' · '+esc(l.who):''}${l.note?' · '+esc(l.note):''}</div></div><button class="tag r" style="border:0" onclick="addLog(null,null,${l._i})">تعديل</button><button class="tag r" style="border:0" onclick="delLog(${l._i})">حذف</button></div>`).join('')||'<div class="s">مفيش عمليات لسه.</div>'}</div>`;
+  h+=`<div class="card" style="margin-top:10px"><b>عمليات النخيل المسجلة</b>${pl.slice().reverse().map(l=>`<div class="row"><div class="dot" style="color:#d32f2f">●</div><div class="t">${esc(l.op)}${l.plot?' · '+esc(l.plot):''}<div class="s">${l.date}${l.count?' · العدد '+fmt(l.count)+' نخلة':''}${l.contractor?' · مقاول: '+esc(l.contractor):''}${l.workers?' · '+fmt(l.workers)+' عامل'+(num(l.wage)?' × '+fmtM(num(l.wage)):''):''}${l.cost?' · '+fmtM(num(l.cost))+' ج':''}${l.who?' · '+esc(l.who):''}${l.note?' · '+esc(l.note):''}</div></div><button class="tag r" style="border:0" onclick="addLog(null,null,${l._i})">تعديل</button><button class="tag r" style="border:0" onclick="delLog(${l._i})">حذف</button></div>`).join('')||'<div class="s">مفيش عمليات لسه.</div>'}</div>`;
  }
  if(sub.crops=='onion'){h+=`<h2>بصل تحت العنب</h2><div class="card">`+['قطعة 19','قطعة 20'].map(p=>`<div class="row"><div class="dot">●</div><div class="t"><b>${p}</b><div class="s">بصل مزروع تحت العنب · ${S.logs.filter(l=>l.crop=='بصل'&&l.plot==p).length} عملية</div></div><span class="tag o">متابعة</span></div>`).join('')+`</div><div class="card">`+(S.logs.filter(l=>l.crop=='بصل').reverse().map(l=>`<div class="row"><div class="dot">●</div><div class="t">${esc(l.op)} · ${esc(l.plot)}<div class="s">${l.date}</div></div></div>`).join('')||'<div class="s">مفيش عمليات بصل لسه.</div>')+`</div><button class="btn" onclick="addLog()">＋ تسجيل عملية</button>`}
  if(sub.crops=='miss'){const by={};S.missing.forEach(m=>{by[m.plot]=by[m.plot]||{m:0,r:0};by[m.plot].m+=num(m.count)*(m.kind=='غيابات'?1:0);by[m.plot].r+=num(m.count)*(m.kind=='اتعوض'?1:0)});['قطعة 19','قطعة 20'].forEach(p=>by[p]=by[p]||{m:0,r:0});
@@ -441,7 +441,7 @@ window.addEventListener('online',()=>syncNow(true));
 if(syCode())setTimeout(()=>syncNow(true),800);
 
 render();
-</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v90 · اضغط للتحديث</div><script>(function(){var V=90;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
+</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v91 · اضغط للتحديث</div><script>(function(){var V=91;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
 document.getElementById('ver').addEventListener('click',purge);
 try{fetch('sw.js?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/tayo-v(\d+)/.exec(t);if(m&&+m[1]!==V&&!sessionStorage.getItem('rf'+m[1])){sessionStorage.setItem('rf'+m[1],'1');purge()}}).catch(function(){})}catch(e){}})();</script><script>
 function appMenu(){dlg('<h2>التطبيقات</h2><div class="apps">'+TABS.map(t=>`<button onclick="dlg0();go('${t[0]}')"><i>${t[2]}</i>${t[1]}</button>`).join('')+'</div>')}
@@ -1065,5 +1065,64 @@ R.team=function(){
 var _hm90=R.home;
 R.home=function(){var h=_hm90.apply(this,arguments);
 return h+'<div class="two" style="margin-top:4px"><button class="btn s" onclick="sub.team=&quot;rep&quot;;go(&quot;team&quot;)">📋 تقرير الأسبوع</button><button class="btn s" onclick="sub.team=&quot;labor&quot;;go(&quot;team&quot;)">👷 عمالة الأسبوع</button></div>'};
+</script>
+
+<script>
+/* v91: عمليات شيت 1–7 ديسمبر مسجلة في تبويبات المحاصيل (نخيل / عنب / بصل / أخرى) */
+(function(){
+var OPSW=[
+['2026-12-01','نخيل - منتج','B3','تجوير الجور',7,'ربيع','إعادة ضبط جور B3 · 7 عمال مقاول ربيع · 1 تروسيكل'],
+['2026-12-01','نخيل - منتج','B3','تركيب خراطيم',3,'','فرد خراطيم B3 · 3 عمال عمالة دائمة'],
+['2026-12-01','نخيل - منتج','B3','أخرى','','','تقصيب مشايات B3 · العدد غير مذكور في الشيت'],
+['2026-12-01','نخيل - منتج','B4','حشائش',4,'ربيع','حشائش B4 · 4 عمال مقاول ربيع'],
+['2026-12-01','نخيل - منتج','B2','خدمة',2,'','انتهاء شغل الحفار لخدمة النخيل · 2 عمال عمالة دائمة · تكلفة الحفار غير مذكورة في الشيت'],
+['2026-12-02','نخيل - منتج','B3','تجوير الجور',10,'ربيع','إعادة ضبط جور B3 · 10 عمال مقاول ربيع · 1 تروسيكل'],
+['2026-12-02','نخيل - منتج','B3','تركيب خراطيم',5,'','فرد خراطيم B3 · 5 عمال عمالة دائمة'],
+['2026-12-02','نخيل - منتج','','رش','','','رش مشيات العنب والنخيل · الحوشة وعدد العمال غير مذكورين في الشيت'],
+['2026-12-03','نخيل - منتج','B3','تجوير الجور',12,'ربيع','تجوير جور B3 · 12 عامل مقاول ربيع · 1 تروسيكل'],
+['2026-12-03','نخيل - منتج','B3','تركيب خراطيم',5,'','تركيب خراطيم B3 · 5 عمال عمالة دائمة'],
+['2026-12-04','نخيل - منتج','B3','تجوير الجور',11,'ربيع','تجوير جور B3 · 11 عامل مقاول ربيع · 1 تروسيكل'],
+['2026-12-04','نخيل - منتج','B3','حشائش',3,'ربيع','حشائش B3 · 3 عمال مقاول ربيع'],
+['2026-12-04','نخيل - منتج','B3','تركيب خراطيم',2,'','تركيب خراطيم B3 · 2 عمال عمالة دائمة'],
+['2026-12-04','نخيل - منتج','B2','أخرى','','','تقصيب B2 (مع جمع مخلفات تقليم C16) · العدد غير مذكور في الشيت'],
+['2026-12-05','نخيل - منتج','B3','تركيب خراطيم',2,'','تركيب خراطيم B3 · 2 عمال عمالة دائمة'],
+['2026-12-06','نخيل - منتج','B2','تجوير الجور',12,'ربيع','تجوير جور B2 · 12 عامل مقاول ربيع · 1 تروسيكل'],
+['2026-12-06','نخيل - منتج','B2','تركيب خراطيم',2,'','تركيب خراطيم B2 · 2 عمال عمالة دائمة'],
+['2026-12-07','نخيل - منتج','B2','تركيب خراطيم',2,'','تركيب خراطيم B2 · 2 عمال عمالة دائمة'],
+['2026-12-04','عنب - ايرلي فيليم','C16','تقليم','','','تقليم العنب ايرلي فيليم C16 · العدد غير مذكور في الشيت'],
+['2026-12-04','عنب - ايرلي فيليم','C16','تنضيف',2,'','جمع مخلفات تقليم العنب C16 + تنزيل مخلفات من المصاطب · 2 عمال عمالة دائمة'],
+['2026-12-05','عنب - ايرلي فيليم','C16','رش',2,'','رش نحاس + جمع مخلفات تقليم C16 · 2 عمال عمالة دائمة'],
+['2026-12-05','عنب - ايرلي فيليم','B16','تقليم','','','تقليم عنب ايرلي فيليم B16 · العدد غير مذكور في الشيت'],
+['2026-12-06','عنب - ايرلي فيليم','B16','تنضيف',2,'','جمع مخلفات تقليم العنب B16 + تنزيل مخلفات من المصاطب · 2 عمال عمالة دائمة'],
+['2026-12-06','عنب - ايرلي فيليم','','تقليم','','','باقي تقليم العنب ايرلي فيليم · الحوشة غير مذكورة في الشيت'],
+['2026-12-07','عنب - ايرلي فيليم','B16','رش',2,'','رش نحاس B16 · 2 عمال عمالة دائمة'],
+['2026-12-02','بصل','C19','حشائش',10,'ربيع','حشائش بصل C19 · 10 عمال مقاول ربيع · 1 تروسيكل'],
+['2026-12-03','بصل','C20','حشائش',13,'ربيع','حشائش بصل C20 · 13 عامل مقاول ربيع · 1 تروسيكل'],
+['2026-12-03','بصل','C19','رش','','','رش البصل C19 · العدد غير مذكور في الشيت'],
+['2026-12-04','بصل','B19','حشائش',11,'ربيع','حشائش بصل B19 · 11 عامل مقاول ربيع · 1 تروسيكل'],
+['2026-12-01','أخرى','B.21.22','حشائش',12,'ربيع','حشائش حوش فاضية · 12 عامل مقاول ربيع · 1 تروسيكل'],
+['2026-12-02','أخرى','C1','حشائش',3,'ربيع','حشائش حوش فاضية · 3 عمال مقاول ربيع'],
+['2026-12-01','أخرى','الصوبة','أخرى','','','معاملة الصوبة · العدد غير مذكور في الشيت']
+];
+if(!S.wkOps){
+ S.logs=S.logs||[];var n=0,id0=Date.now();
+ OPSW.forEach(function(r,i){
+  var dup=S.logs.some(function(l){return l.date==r[0]&&l.op==r[3]&&(l.plot||'')==(r[2]||'')&&(l.crop||'')==r[1]});
+  if(dup)return;
+  S.logs.push({op:r[3],crop:r[1],plot:r[2],count:'',date:r[0],who:'',contractor:r[5],workers:r[4],wage:'',cost:'',id:id0+i,note:'من شيت 1–7 ديسمبر · '+r[6]});
+  n++});
+ S.wkOps=1;save();window.__wkN=n;
+}
+})();
+function wkOpsCard(){
+ var W=(S.wks&&S.wks.length)?S.wks[S.wks.length-1]:null;if(!W)return '';
+ var L=(S.logs||[]).filter(function(l){return l.date>=W.from&&l.date<=W.to});
+ var by={};L.forEach(function(l){var k=l.crop||'أخرى';by[k]=(by[k]||0)+1});
+ return '<h2>عمليات الأسبوع المسجلة</h2><div class="card"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><b>'+L.length+'</b>عملية مسجلة</div>'
+  +Object.keys(by).map(function(k){return '<div class="kpi"><b>'+by[k]+'</b>'+esc(k)+'</div>'}).join('')
+  +'</div><div class="note">دي العمليات اللي اتسجلت من الشيت في تبويبات المحاصيل. افتح المحاصيل > نخيل / عنب / بصل تشوفها بالتاريخ.</div></div>';
+}
+var _wkRep91=wkRep;
+wkRep=function(){return wkOpsCard()+_wkRep91()};
 </script>
 <script>try{render()}catch(e){}</script></body></html>
