@@ -441,7 +441,7 @@ window.addEventListener('online',()=>syncNow(true));
 if(syCode())setTimeout(()=>syncNow(true),800);
 
 render();
-</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v89 · اضغط للتحديث</div><script>(function(){var V=89;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
+</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v90 · اضغط للتحديث</div><script>(function(){var V=90;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
 document.getElementById('ver').addEventListener('click',purge);
 try{fetch('sw.js?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/tayo-v(\d+)/.exec(t);if(m&&+m[1]!==V&&!sessionStorage.getItem('rf'+m[1])){sessionStorage.setItem('rf'+m[1],'1');purge()}}).catch(function(){})}catch(e){}})();</script><script>
 function appMenu(){dlg('<h2>التطبيقات</h2><div class="apps">'+TABS.map(t=>`<button onclick="dlg0();go('${t[0]}')"><i>${t[2]}</i>${t[1]}</button>`).join('')+'</div>')}
@@ -926,5 +926,144 @@ function palmInvOpen(k){var v=S.palmInv[k];if(!v)return;var h='<h2 style="margin
 if(k=='X')h+='<div class="note">في الشيت الحوشة دي مكتوب عليها B3 زي اللي قبلها. اختار كودها الصح.</div><button class="btn" onclick="palmAssign(\'X\')">تحديد كود الحوشة</button>';
 dlg(h+'<button class="btn s" onclick="closeD()">إغلاق</button>')}
 function palmAssign(k){var c=(prompt('كود الحوشة (B2 أو B3 أو B4)')||'').trim().toUpperCase();if(['B2','B3','B4'].indexOf(c)<0)return alert('اكتب B2 أو B3 أو B4');if(S.palmInv[c])return alert('الكود ده متسجل بالفعل');S.palmInv[c]=S.palmInv[k];S.palmInv[c].l='حوشة '+c;delete S.palmInv[k];save();closeD();render()}
+</script>
+
+<script>
+/* v90: شيت الأسبوع 1–7 ديسمبر 2026 (تقرير يومي + عمالة مؤقتة ودائمة + أجازات وأرصدة) */
+(function(){
+if(!(S.wks&&S.wks.length)){
+S.wks=[{from:'2026-12-01',to:'2026-12-07',label:'أسبوع 1–7 ديسمبر 2026',
+rep:[
+['الثلاثاء 1/12','إعادة ضبط جور B3 + حشائش B4 + فرد خراطيم B3 + تقصيب مشايات B3 + صيانة جرار كابوتا + انتهاء شغل الحفار لخدمة النخيل + معاملة الصوبة'],
+['الاربعاء 2/12','إعادة ضبط جور B3 + فرد خراطيم B3 + حشائش بصل حوشة C19'],
+['الخميس 3/12','تجوير جور B3 + تركيب خراطيم B3 + حشائش بصل C20'],
+['الجمعة 4/12','تقليم العنب ايرلي فيليم C16 + تجوير جور B3 + تركيب خراطيم B3 + جمع مخلفات تقليم العنب C16 + حشائش بصل B19'],
+['السبت 5/12','رش نحاس C16 + تقليم عنب ايرلي فيليم B16 + تركيب خراطيم B3'],
+['الاحد 6/12','باقي تقليم العنب ايرلي فيليم + تجوير جور B2 + تركيب خراطيم B2 + جمع مخلفات تقليم العنب B16'],
+['الاثنين 7/12','']
+],
+tmp:[
+['الثلاثاء 1/12','ربيع',7,'B3','تجوير الجور',1,''],
+['الثلاثاء 1/12','ربيع',4,'B4','حشائش',0,''],
+['الثلاثاء 1/12','ربيع',12,'B.21.22','حشائش حوش فاضية',1,''],
+['الاربعاء 2/12','ربيع',10,'C19','حشائش بصل',1,''],
+['الاربعاء 2/12','ربيع',3,'C1','حشائش حوش فاضية',0,''],
+['الاربعاء 2/12','ربيع',10,'B3','تجوير الجور',1,''],
+['الخميس 3/12','ربيع',12,'B3','تجوير الجور',1,''],
+['الخميس 3/12','ربيع',13,'C20','حشائش بصل',1,''],
+['الجمعة 4/12','عبد السلام',0,'','','',  'حساب الشجرة *7ج / الفدان 4900ج'],
+['الجمعة 4/12','ربيع',11,'B2','تجوير الجور',1,''],
+['الجمعة 4/12','ربيع',3,'B3','حشائش',0,''],
+['الجمعة 4/12','ربيع',11,'B19','حشائش بصل',1,''],
+['السبت 5/12','عبد السلام',14,'','','','حساب الشجرة *7ج / الفدان 4900ج'],
+['الاحد 6/12','عبد السلام',3,'','','','حساب الشجرة *7ج / الفدان 4900ج'],
+['الاحد 6/12','ربيع',12,'B2','تجوير الجور',1,''],
+['الاثنين 7/12','ربيع',0,'','','','']
+],
+prm:[
+['الثلاثاء 1/12',2,'B2','خدمة الحفار'],
+['الثلاثاء 1/12',3,'B3','تركيب خراطيم'],
+['الاربعاء 2/12',5,'B3','تركيب خراطيم'],
+['الخميس 3/12',5,'B3','تركيب خراطيم'],
+['الجمعة 4/12',2,'','تنزيل مخلفات تقليم من علي المصاطب لجمعها بالنواشة'],
+['الجمعة 4/12',2,'B3','تركيب خراطيم'],
+['السبت 5/12',2,'','رش نحاس + تنزيل مخلفات'],
+['السبت 5/12',2,'B3','تركيب خراطيم'],
+['الاحد 6/12',2,'','تنزيل مخلفات تقليم من علي المصاطب لجمعها بالنواشة'],
+['الاحد 6/12',2,'B3','تركيب خراطيم'],
+['الاثنين 7/12',2,'','رش نحاس'],
+['الاثنين 7/12',2,'B2','تركيب خراطيم']
+],
+prm2:[
+['الثلاثاء 1/12','B3','تقصيب'],
+['الاربعاء 2/12','','رش مشيات العنب والنخيل'],
+['الخميس 3/12','C19','رش البصل'],
+['الجمعة 4/12','B2 + C16','تقصيب + جمع مخلفات تقليم'],
+['السبت 5/12','C16','رش نحاس + جمع مخلفات تقليم'],
+['الاحد 6/12','B16','جمع مخلفات تقليم'],
+['الاثنين 7/12','B16','رش نحاس']
+]}];
+save()}
+if(!S.lv){S.lv=[
+['أ. كيرلس ناجح',[],4,'17/6/2024 الاربعاء'],
+['م/ كيرلس',[],12,'الاثنين 2/12/2025'],
+['أ. رامز ابراهيم',[['السبت 5/12','الاثنين 7/12',1]],4,'الجمعة 28/2/2025'],
+['م/ بيشوى',[['الخميس 3/12','السبت 5/12',1]],3,'الاثنين 9/1/2023'],
+['زكريا عبد التواب',[['الاثنين 30/11','الاربعاء 2/12',1]],1,'الاثنين 28/9/2026'],
+['صديق جمال',[],4,'الاربعاء 1/7/2026'],
+['مينا خليل',[['الخميس 3/12','',null]],7,'الاحد 1/11/2026'],
+['كمال رضا',[],6,'السبت 7/11/2026'],
+['مينا موريس',[],5,'الخميس 1/10/2026'],
+['كيرلس خليل',[],5,'السبت 14/11/2026'],
+['فادي هاني',[['الخميس 26/11','',null]],7,'الاثنين 12/10/2026'],
+['صابر',[],4,''],
+['مجدي كمال',[['الاحد 6/12','',null]],4,'2018'],
+['حمدي صلاح',[],null,'2018'],
+['هشام الترهوني',[],null,'2018']
+];save()}
+})();
+function wkNow(){return (S.wks&&S.wks.length)?S.wks[S.wks.length-1]:null}
+function wkDays(w,rows){var o=[];rows.forEach(function(r){if(o.indexOf(r[0])<0)o.push(r[0])});return o}
+function wkLabor(){
+ var w=wkNow();if(!w)return '<div class="card s">مفيش شيت محمّل.</div>';
+ var tn=w.tmp.reduce(function(a,r){return a+num(r[2])},0),pn=w.prm.reduce(function(a,r){return a+num(r[1])},0),tr=w.tmp.reduce(function(a,r){return a+num(r[5])},0);
+ var h='<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><b>'+tn+'</b>مؤقتة</div><div class="kpi"><b>'+pn+'</b>دائمة</div><div class="kpi"><b>'+tr+'</b>تروسيكل</div></div>';
+ h+='<div class="note">'+esc(w.label)+' · مجموع (عامل × يوم) من الشيت</div>';
+ h+='<h2>عمالة مؤقتة (مقاولين)</h2>';
+ wkDays(w,w.tmp).forEach(function(d){
+  var rows=w.tmp.filter(function(r){return r[0]==d}),tot=rows.reduce(function(a,r){return a+num(r[2])},0);
+  h+='<div class="card"><div class="row" style="border:0"><div class="t"><b>'+esc(d)+'</b></div><span class="tag">'+(tot?tot+' عامل':'—')+'</span></div>';
+  rows.forEach(function(r){
+   var s=[];if(r[3])s.push(r[3]);if(r[4])s.push(r[4]);if(num(r[5]))s.push(r[5]+' تروسيكل');
+   h+='<div class="row"><div class="dot">●</div><div class="t">'+esc(r[1])+(num(r[2])?' · '+num(r[2])+' عامل':'')+(s.length?'<div class="s">'+esc(s.join(' · '))+'</div>':'')+(r[6]?'<div class="s" style="color:#a8741a">'+esc(r[6])+'</div>':'')+'</div></div>';
+  });
+  h+='</div>';
+ });
+ h+='<h2>عمالة دائمة</h2>';
+ wkDays(w,w.prm).forEach(function(d){
+  var rows=w.prm.filter(function(r){return r[0]==d}),rows2=w.prm2.filter(function(r){return r[0]==d});
+  h+='<div class="card"><div class="row" style="border:0"><div class="t"><b>'+esc(d)+'</b></div></div>';
+  rows.forEach(function(r){
+   h+='<div class="row"><div class="dot">●</div><div class="t">'+num(r[1])+' عامل'+(r[2]?' · '+esc(r[2]):'')+'<div class="s">'+esc(r[3])+'</div></div></div>';
+  });
+  rows2.forEach(function(r){
+   h+='<div class="row"><div class="dot" style="color:#7a8570">○</div><div class="t"><span class="s">'+(r[1]?esc(r[1])+' · ':'')+esc(r[2])+'</span></div></div>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="note">الدائمة: الصفوف اللي فيها عدد عمال من جدول العمالة الدائمة، والصفوف الرمادية من الجدول التاني في الشيت (من غير عدد).</div>';
+ return h;
+}
+function wkRep(){
+ var w=wkNow();if(!w)return '<div class="card s">مفيش شيت محمّل.</div>';
+ var h='<div class="note">تقرير يومي · '+esc(w.label)+'</div>';
+ w.rep.forEach(function(r){
+  h+='<div class="card"><b>'+esc(r[0])+'</b>'+(r[1]?'<p style="margin:6px 0 0">'+esc(r[1])+'</p>':'<div class="s">لسه مفيش تفاصيل مسجلة</div>')+'</div>';
+ });
+ return h;
+}
+function wkLv(){
+ var L=S.lv||[],h='';
+ h+='<div class="card"><div class="row" style="border:0"><div class="t"><b>'+L.length+' موظف</b><div class="s">أجازات وأرصدة · من شيت الأسبوع</div></div></div></div>';
+ L.forEach(function(e){
+  var bal=(e[2]==null)?'—':e[2],h2='';
+  (e[1]||[]).forEach(function(o){h2+='<div class="s">إجازة '+esc(o[0])+' · رجوع: '+esc(o[1]||'—')+(o[2]?' · '+o[2]+' يوم':'')+'</div>'});
+  h+='<div class="card"><div class="row" style="border:0"><div class="t"><b>'+esc(e[0])+'</b>'+h2+'<div class="s">بداية شغل: '+esc(e[3]||'—')+'</div></div><span class="tag '+(bal=='—'?'':'o')+'">رصيد '+bal+'</span></div></div>';
+ });
+ h+='<div class="note">الرصيد بالأيام زي الشيت. اللي مكتوب "—" رصيده مش مسجل في الشيت.</div>';
+ return h;
+}
+function wkChips(){return chips('team',WKC).replace('<div class="chips">','<div class="chips" style="flex-wrap:wrap;overflow:visible">')}
+var _rt90=R.team,WKC=[['tasks','المهام'],['map','المواقع'],['labor','العمالة'],['rep','التقرير'],['lv','الأجازات']];
+R.team=function(){
+ if(sub.team=='labor'||sub.team=='rep'||sub.team=='lv'){
+  return wkChips()+(sub.team=='labor'?wkLabor():sub.team=='rep'?wkRep():wkLv());
+ }
+ var h=_rt90.apply(this,arguments);
+ return String(h).replace(/<div class="chips">[\s\S]*?<\/div>/,wkChips());
+};
+var _hm90=R.home;
+R.home=function(){var h=_hm90.apply(this,arguments);
+return h+'<div class="two" style="margin-top:4px"><button class="btn s" onclick="sub.team=&quot;rep&quot;;go(&quot;team&quot;)">📋 تقرير الأسبوع</button><button class="btn s" onclick="sub.team=&quot;labor&quot;;go(&quot;team&quot;)">👷 عمالة الأسبوع</button></div>'};
 </script>
 <script>try{render()}catch(e){}</script></body></html>
