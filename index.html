@@ -441,7 +441,7 @@ window.addEventListener('online',()=>syncNow(true));
 if(syCode())setTimeout(()=>syncNow(true),800);
 
 render();
-</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v91 · اضغط للتحديث</div><script>(function(){var V=91;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
+</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v92 · اضغط للتحديث</div><script>(function(){var V=92;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
 document.getElementById('ver').addEventListener('click',purge);
 try{fetch('sw.js?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/tayo-v(\d+)/.exec(t);if(m&&+m[1]!==V&&!sessionStorage.getItem('rf'+m[1])){sessionStorage.setItem('rf'+m[1],'1');purge()}}).catch(function(){})}catch(e){}})();</script><script>
 function appMenu(){dlg('<h2>التطبيقات</h2><div class="apps">'+TABS.map(t=>`<button onclick="dlg0();go('${t[0]}')"><i>${t[2]}</i>${t[1]}</button>`).join('')+'</div>')}
@@ -1124,5 +1124,44 @@ function wkOpsCard(){
 }
 var _wkRep91=wkRep;
 wkRep=function(){return wkOpsCard()+_wkRep91()};
+</script>
+
+<script>
+/* v92: يومية العامل 230ج × عدد العمال على كل عملية من شيت 1–7 ديسمبر + تفصيل الأسبوع ولكل حوشة */
+(function(){
+ if(S.wk230)return;
+ var n=0;
+ (S.logs||[]).forEach(function(l){
+  if(String(l.note||'').indexOf('من شيت 1–7 ديسمبر')!==0)return;
+  if(!num(l.workers))return;
+  if(num(l.wage))return;
+  l.wage=230;l.cost=num(l.workers)*230;n++;
+ });
+ S.wk230=1;save();window.__w230=n;
+})();
+function wkWeek(){return (S.wks&&S.wks.length)?S.wks[S.wks.length-1]:null}
+function wkLogs(){var W=wkWeek();if(!W)return [];return (S.logs||[]).filter(function(l){return l.date>=W.from&&l.date<=W.to})}
+function wkCardV2(){
+ var L=wkLogs();if(!L.length)return '';
+ var tot=L.reduce(function(a,l){return a+num(l.cost)},0),w=L.reduce(function(a,l){return a+num(l.workers)},0);
+ var by={};L.forEach(function(l){var k=l.crop||'أخرى';by[k]=by[k]||{n:0,w:0,c:0};by[k].n++;by[k].w+=num(l.workers);by[k].c+=num(l.cost)});
+ var h='<h2>عمليات الأسبوع المسجلة</h2><div class="card"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><b>'+L.length+'</b>عملية</div><div class="kpi"><b>'+fmtM(tot)+'</b>عمالة الأسبوع (ج)</div></div>';
+ h+='<table style="margin-top:8px"><tr><th>المحصول</th><th>عمليات</th><th>عامل/يوم</th><th>التكلفة (ج)</th></tr>'
+  +Object.keys(by).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+by[k].n+'</td><td>'+by[k].w+'</td><td><b>'+fmtM(by[k].c)+'</b></td></tr>'}).join('')
+  +'<tr><td><b>الإجمالي</b></td><td><b>'+L.length+'</b></td><td><b>'+w+'</b></td><td><b>'+fmtM(tot)+'</b></td></tr></table>'
+  +'<div class="note">التكلفة = 230 ج × عدد العمال في كل عملية. العمليات اللي عدد عمالها مش مذكور في الشيت مش محسوب عليها حاجة.</div></div>';
+ return h;
+}
+function wkYardsCard(){
+ var L=wkLogs();if(!L.length)return '';
+ var by={};L.forEach(function(l){var k=(l.plot||'بدون حوشة');by[k]=by[k]||{n:0,w:0,c:0};by[k].n++;by[k].w+=num(l.workers);by[k].c+=num(l.cost)});
+ var K=Object.keys(by).sort(function(a,b){return by[b].c-by[a].c||by[b].n-by[a].n});
+ return '<h2>العمالة لكل حوشة</h2><div class="card"><table><tr><th>الحوشة</th><th>عمليات</th><th>عامل/يوم</th><th>التكلفة (ج)</th></tr>'
+  +K.map(function(k){return '<tr><td><b>'+esc(k)+'</b></td><td>'+by[k].n+'</td><td>'+by[k].w+'</td><td><b>'+fmtM(by[k].c)+'</b></td></tr>'}).join('')
+  +'</table><div class="note">مجموع عمالة كل حوشة من عمليات الأسبوع.</div></div>';
+}
+wkOpsCard=function(){return ''};
+var _wkRep92=wkRep;
+wkRep=function(){return wkCardV2()+wkYardsCard()+_wkRep92()};
 </script>
 <script>try{render()}catch(e){}</script></body></html>
