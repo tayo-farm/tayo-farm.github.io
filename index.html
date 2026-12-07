@@ -441,7 +441,7 @@ window.addEventListener('online',()=>syncNow(true));
 if(syCode())setTimeout(()=>syncNow(true),800);
 
 render();
-</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v95 · اضغط للتحديث</div><script>(function(){var V=95;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
+</script><script>['touchstart','touchmove'].forEach(function(e){document.addEventListener(e,function(x){if(x.touches&&x.touches.length>1)x.preventDefault()},{passive:false})});document.addEventListener('wheel',function(x){if(x.ctrlKey)x.preventDefault()},{passive:false});document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this)closeD()});["gesturestart","gesturechange","dblclick"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});</script><div id="ver" style="position:fixed;top:5px;left:6px;z-index:9999;font:11px sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:12px;zoom:1.2">v96 · اضغط للتحديث</div><script>(function(){var V=96;function purge(){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).then(function(){location.replace(location.pathname+'?r='+Date.now())})}
 document.getElementById('ver').addEventListener('click',purge);
 try{fetch('sw.js?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/tayo-v(\d+)/.exec(t);if(m&&+m[1]!==V&&!sessionStorage.getItem('rf'+m[1])){sessionStorage.setItem('rf'+m[1],'1');purge()}}).catch(function(){})}catch(e){}})();</script><script>
 function appMenu(){dlg('<h2>التطبيقات</h2><div class="apps">'+TABS.map(t=>`<button onclick="dlg0();go('${t[0]}')"><i>${t[2]}</i>${t[1]}</button>`).join('')+'</div>')}
@@ -1249,9 +1249,11 @@ wkYardsCard=function(){
 /* v95: قيد مصروف عمالة الأسبوع 1–7 ديسمبر — مفتاح فريد wk=2026-12-01 */
 (function(){
  S.cash=S.cash||[];
- if(S.cash.some(function(c){return c.wk=='2026-12-01'}))return;
+ var NOTE='١٠٨ عامل/يوم × ٢٣٠ج — من شيت ١–٧ ديسمبر. العمالة الدائمة (٣١ عامل/يوم) بدون يومية ومش داخلة';
+ var ex=(S.cash||[]).filter(function(c){return c.wk=='2026-12-01'})[0];
+ if(ex){ if(ex.note!==NOTE){ex.note=NOTE; save();} return; }
  S.cash.push({dir:'out',kind:'indirect',cat:'عمالة مؤقتة',amt:24840,plot:'',yard:'',date:'2026-12-07',
-  note:'108 عامل/يوم × 230ج — من شيت 1–7 ديسمبر. العمالة الدائمة (31 عامل/يوم) بدون يومية ومش داخلة',wk:'2026-12-01'});
+  note:NOTE,wk:'2026-12-01'});
  save();
 })();
 var _wc95=wkCardV2;
