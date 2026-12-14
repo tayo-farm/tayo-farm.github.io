@@ -18,4 +18,4 @@ window.GAL=[
 ];
 
 /* v98: تحميل داشبورد M55 بعد ما التطبيق يخلص تحميل (الشكل اللي كان على موبايل M55) */
-window.addEventListener('load',function(){try{var s=document.createElement('script');s.src='v98.js';document.body.appendChild(s)}catch(e){}});
+window.addEventListener('load',function(){try{['v98.js','v99.js'].forEach(function(f){var s=document.createElement('script');s.async=false;s.src=f;document.body.appendChild(s)})}catch(e){}});
