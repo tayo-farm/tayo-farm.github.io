@@ -16,3 +16,6 @@ window.GAL=[
 ['gal-g15.jpg','gal-t15.jpg','نخلة صغيرة بعد تقليم الجريد',''],
 ['gal-g16.jpg','gal-t16.jpg','نخلة صغيرة جدًا بحلقة التنقيط','']
 ];
+
+/* v98: تحميل داشبورد M55 بعد ما التطبيق يخلص تحميل (الشكل اللي كان على موبايل M55) */
+window.addEventListener('load',function(){try{var s=document.createElement('script');s.src='v98.js';document.body.appendChild(s)}catch(e){}});
